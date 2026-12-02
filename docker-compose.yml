@@ -12,8 +12,8 @@ services:
         NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3000}
     restart: unless-stopped
     init: true
-    ports:
-      - "${APP_PORT:-3000}:3000"
+    expose:
+      - "3000"
     env_file:
       - path: ./.env
         required: false
@@ -70,7 +70,7 @@ services:
       web:
         condition: service_healthy
     ports:
-      - "${NGINX_HTTP_PORT:-4010}:8080"
+      - "127.0.0.1:${NGINX_HTTP_PORT:-4010}:8080"
     volumes:
       - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
     tmpfs:
@@ -101,7 +101,7 @@ services:
       - ratuna_net
 
 volumes:
-  next_cache
+  next_cache:
     name: ratuna_next_cache
 
 networks:
