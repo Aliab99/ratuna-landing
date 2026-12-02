@@ -1,0 +1,6 @@
+{
+  "name": "راتونا — Ratuna",
+  "description": "راتونا دستیار هوش مصنوعی برای وکلا و حقوقدانان است؛ تنظیم پیش‌نویس لایحه و دادخواست، پژوهش حقوقی با ارجاع به قانون و مدیریت پرونده در یک پلتفرم امن.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

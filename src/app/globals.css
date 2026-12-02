@@ -1,0 +1,193 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  /* Soft Warm White Base + Deep Emerald & Antique Gold Palette */
+  --color-canvas: #efece3;
+  --color-background: #fcfbf7;
+  --color-background-deep: #f4f1e8;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f7f4ec;
+  --color-surface-ivory: #f4f0e4;
+  --color-surface-ivory-subtle: #ebe5d5;
+
+  --color-foreground: #0d2b22;
+  --color-foreground-muted: #415951;
+  --color-foreground-subtle: #62756e;
+
+  --color-ink: #0d2b22;
+  --color-ink-muted: #415951;
+
+  --color-brand: #0b3a2d;
+  --color-brand-deep: #06261d;
+  --color-brand-foreground: #f7f4ec;
+
+  --color-accent: #e3a94b;
+  --color-accent-hover: #d49635;
+  --color-accent-text: #946312;
+  --color-accent-foreground: #09241b;
+  --color-accent-soft: rgba(227, 169, 75, 0.16);
+
+  --color-border: #e3ded0;
+  --color-border-strong: #ccc5b3;
+  --color-border-ivory: #ddd7c6;
+  --color-ring: #0b3a2d;
+
+  --font-sans: var(--font-iransans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-iransans), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.bg-light-shell {
+  background: linear-gradient(180deg, var(--color-background) 0%, #faf7ef 100%);
+}
+
+.bg-gold-glow {
+  background: radial-gradient(circle, rgba(227, 169, 75, 0.18) 0%, rgba(227, 169, 75, 0.05) 48%, transparent 72%);
+}
+
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(148, 99, 18, 0.34) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glowDrift {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -14px, 0) scale(1.08);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes dotDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-6px, -6px, 0);
+  }
+}
+
+@keyframes sheenSweep {
+  0%,
+  72% {
+    transform: translateX(140%) skewX(-20deg);
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(-160%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-fade-up {
+    animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-fade-up-1 {
+    animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+  }
+
+  .animate-fade-up-2 {
+    animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+  }
+
+  .animate-fade-up-3 {
+    animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.24s both;
+  }
+
+  .animate-fade-up-delay {
+    animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  }
+
+  .animate-fade-up-fast {
+    animation: fadeUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .animate-fade-up-fast-1 {
+    animation: fadeUp 0.34s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
+  }
+
+  .animate-fade-up-fast-2 {
+    animation: fadeUp 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+  }
+
+  .animate-glow-drift {
+    animation: glowDrift 9s ease-in-out infinite;
+  }
+
+  .animate-float-gentle {
+    animation: floatGentle 5s ease-in-out infinite;
+  }
+
+  .animate-dot-drift {
+    animation: dotDrift 8s ease-in-out infinite;
+  }
+
+  .animate-sheen {
+    animation: sheenSweep 5.5s ease-in-out infinite;
+  }
+
+  .animate-pulse-ring {
+    animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  }
+}

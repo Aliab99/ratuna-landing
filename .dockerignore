@@ -1,0 +1,44 @@
+# Dependencies & build artifacts
+node_modules
+.next
+.next-dev
+out
+coverage
+.turbo
+
+# Environment files & secrets (never bake into image layers)
+.env
+.env.*
+!.env.example
+
+# Version control & editor metadata
+.git
+.gitignore
+.gitattributes
+.cursor
+.aistudio
+.vscode
+.idea
+*.swp
+*.swo
+
+# Docker & documentation (not needed inside build stage)
+Dockerfile
+Dockerfile.*
+docker-compose*.yml
+docker-compose*.yaml
+compose*.yml
+compose*.yaml
+.dockerignore
+docker/
+DOCKER.md
+README.md
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*

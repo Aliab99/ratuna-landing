@@ -1,0 +1,52 @@
+---
+alwaysApply: true
+---
+# Project Principles
+
+## Priorities (in order)
+
+1. **SEO** — Every page must have metadata, canonical URL, OG/Twitter tags, and JSON-LD
+2. **SSR** — Server Components by default; CSR only for essential interactivity
+3. **Atomic Design** — Layering: atoms → molecules → organisms → templates → pages
+4. **Clean code** — Simple, readable, no over-engineering
+
+## Tech Stack
+
+- Next.js (App Router) + React 19 + TypeScript strict
+- Tailwind CSS v4 + CVA (`class-variance-authority`)
+- Icon atom encapsulating the icon library (`lucide-react`)
+- Import alias: `@/` → `src/`
+
+## Next.js — Important
+
+Always follow the installed Next.js App Router conventions and avoid deprecated APIs.
+
+## Folder Structure
+
+```
+src/app/           → routes, layout, metadata, sitemap/robots/manifest
+src/components/    → atoms | molecules | organisms | templates
+src/config/        → site.ts, seo.ts
+src/constants/     → static data (navigation, landing, ...)
+src/hooks/         → custom hooks (client only)
+src/lib/           → utilities (cn, seo helpers)
+src/types/         → shared TypeScript types
+```
+
+## General Rules
+
+- **Pages** (`src/app/**/page.tsx`): metadata, JSON-LD, and compose templates/organisms only
+- **Templates**: page layout (e.g. MainLayout, LandingPage)
+- **Organisms**: standalone UI sections (HeroSection, Footer)
+- **Molecules**: compose multiple atoms (NavLink, SectionHeader)
+- **Atoms**: base UI elements with no business logic (Button, Text, Link)
+- Static data in `src/constants/` — never hardcode inside JSX
+- Site config in `src/config/site.ts` — URL from `NEXT_PUBLIC_SITE_URL`
+- Persian RTL: `lang="fa"` and `dir="rtl"` in root layout
+
+## Before Finishing
+
+- [ ] New page → `createPageMetadata` + `JsonLd` + register in `sitemap.ts`
+- [ ] New component → correct Atomic layer + export from that layer's `index.ts`
+- [ ] `"use client"` only when truly required (hooks, event handlers, browser APIs)
+- [ ] `npm run lint` passes with no errors

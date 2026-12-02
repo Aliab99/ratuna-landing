@@ -1,0 +1,23 @@
+# Development override:
+# Run with: docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+
+services:
+  web:
+    container_name: ratuna-web-dev
+    image: ratuna-web:dev
+    build:
+      target: dev
+    environment:
+      NODE_ENV: development
+      WATCHPACK_POLLING: "true"
+      DISABLE_HMR: "false"
+    read_only: false
+    volumes:
+      - .:/app
+      - /app/node_modules
+      - /app/.next-dev
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1536M
