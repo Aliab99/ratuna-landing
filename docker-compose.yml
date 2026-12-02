@@ -64,7 +64,6 @@ services:
   nginx:
     container_name: ratuna-nginx
     image: nginxinc/nginx-unprivileged:1.27-alpine
-    profiles: ["proxy"]
     restart: unless-stopped
     depends_on:
       web:
